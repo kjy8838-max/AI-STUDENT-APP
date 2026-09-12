@@ -1,0 +1,6 @@
+{
+  "name": "20대 상식 퀴즈",
+  "description": "재테크, 취업, 자취 꿀팁, 시사, 트렌드까지 20대를 위한 필수 실전 상식 퀴즈 앱",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
