@@ -1,6 +1,8 @@
 {
-  "name": "20대 상식 퀴즈",
-  "description": "재테크, 취업, 자취 꿀팁, 시사, 트렌드까지 20대를 위한 필수 실전 상식 퀴즈 앱",
+  "name": "Needs",
+  "description": "사업 파트너를 찾는 가장 쉬운 방법. 아이디어와 프로필을 올리고, 연락 요청을 수락하면 서로의 연락처가 공개돼요.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

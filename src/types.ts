@@ -1,56 +1,48 @@
-export type QuizCategory =
-  | 'finance'
-  | 'career'
-  | 'living'
-  | 'trend'
-  | 'society'
-  | 'culture';
+export type Tab = 'home' | 'ideas' | 'post' | 'people' | 'me';
 
-export type GameMode = 'daily' | 'speed' | 'survival' | 'category';
-
-export type Difficulty = 'easy' | 'medium' | 'hard';
-
-export interface QuizQuestion {
-  id: string;
-  category: QuizCategory;
-  question: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-  tip20s: string;
-  difficulty: Difficulty;
+export interface Profile {
+  userId: number;
+  name: string;
+  intro: string;
+  status: string;
+  look: string;
+  skills: string;
+  education: string;
+  career: string;
+  bio: string;
+  isDemo: boolean;
+  createdAt: string;
 }
 
-export interface GameResult {
-  score: number;
-  total: number;
-  correctCount: number;
-  incorrectCount: number;
-  maxStreak: number;
-  timeTakenSec: number;
-  mode: GameMode;
-  category?: QuizCategory;
-  date: string;
-  answers: {
-    questionId: string;
-    selectedIndex: number;
-    isCorrect: boolean;
-    timeSpentSec: number;
-  }[];
-  tierTitle: string;
-  tierEmoji: string;
-  tierDesc: string;
+export interface OwnProfile extends Profile {
+  contactType: string;
+  contactValue: string;
 }
 
-export interface UserStats {
-  totalPlayed: number;
-  totalCorrect: number;
-  totalAnswered: number;
-  bestStreak: number;
-  currentStreak: number;
-  lastPlayedDate: string;
-  dailyStreak: number;
-  categoryStats: Record<QuizCategory, { total: number; correct: number }>;
-  bookmarkedIds: string[];
-  wrongNotesIds: string[];
+export interface Idea {
+  id: number;
+  userId: number;
+  title: string;
+  description: string;
+  industry: string;
+  authorName: string;
+  createdAt: string;
+}
+
+export interface ConnRequest {
+  id: number;
+  status: 'pending' | 'accepted' | 'declined';
+  message: string;
+  ideaId: number | null;
+  ideaTitle: string | null;
+  createdAt: string;
+  updatedAt: string;
+  unseen: boolean;
+  other: { userId: number; name: string; intro: string };
+  contact: { type: string; value: string } | null;
+}
+
+export interface Me {
+  user: { id: number; email: string } | null;
+  profile?: OwnProfile | null;
 }
