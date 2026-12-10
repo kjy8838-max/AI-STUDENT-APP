@@ -1,18 +1,19 @@
 import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
-import { seedDemo } from './db.ts';
+import { initDb } from './db.ts';
 import { api } from './routes.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const isProd = process.env.NODE_ENV === 'production';
 
 async function main() {
-  seedDemo();
+  await initDb();
 
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
+  app.get('/healthz', (_req, res) => res.send('ok'));
   app.use('/api', api);
 
   if (isProd) {
@@ -20,7 +21,9 @@ async function main() {
     if (!fs.existsSync(path.join(dist, 'index.html'))) {
       throw new Error('dist/index.html이 없어요. 먼저 `npm run build`를 실행하세요.');
     }
-    app.use(express.static(dist, { index: false }));
+    // Hashed build files can be cached for a long time; the service worker and page must stay fresh.
+    app.use('/assets', express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y' }));
+    app.use(express.static(dist, { index: false, maxAge: 0 }));
     app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html')));
   } else {
     const { createServer } = await import('vite');

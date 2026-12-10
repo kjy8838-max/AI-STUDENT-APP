@@ -5,7 +5,7 @@ import { useStore } from '../store.tsx';
 import AuthForm from '../components/AuthForm.tsx';
 import type { ConnRequest } from '../types.ts';
 
-const date = (s: string) => new Date(s.replace(' ', 'T') + 'Z').toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
+const date = (s: string) => new Date(s).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
 
 export default function MePage() {
   const { me, ready } = useStore();

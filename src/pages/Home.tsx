@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api.ts';
 import { useLoad } from '../hooks.ts';
 import { useStore } from '../store.tsx';
+import InstallBanner from '../components/InstallBanner.tsx';
 
 const GUIDE_KEY = 'needs_guide_min';
 
@@ -33,6 +34,8 @@ export default function Home() {
           <p className="sub">사업 파트너를 찾는 가장 쉬운 방법</p>
         </div>
       </div>
+
+      <InstallBanner />
 
       <div className={`guide${min ? ' min' : ''}`} onClick={() => min && setGuide(false)}>
         <h2>📌 이렇게 사용해요</h2>

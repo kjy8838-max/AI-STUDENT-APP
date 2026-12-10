@@ -1,0 +1,19 @@
+# Render Blueprint: Render 대시보드에서 "New > Blueprint"로 이 저장소를 고르면 이 설정대로 만들어져요.
+services:
+  - type: web
+    name: needs
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Neon 등에서 받은 Postgres 연결 주소. 만들 때 Render가 입력하라고 물어봐요.
+      - key: DATABASE_URL
+        sync: false
+      # 실제 서비스에서는 데모 계정(공개 비밀번호)을 만들지 않아요.
+      - key: SEED_DEMO
+        value: "false"
